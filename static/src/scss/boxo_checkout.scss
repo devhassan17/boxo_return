@@ -1,0 +1,606 @@
+/*
+ * BOXO Return - Checkout Widget Styles
+ * Styling for the packaging selection widget in eCommerce checkout
+ * Odoo 18 compatible with Bootstrap 5 integration
+ */
+
+// BOXO Checkout Form - Inherits delivery module styling
+.o_boxo_packaging_form {
+    // Match delivery module's hover behavior and theme consistency
+    .o_outline {
+        transition: all 0.2s ease-in-out;
+        
+        &:hover:not(.text-muted) {
+            border-color: $primary;
+            box-shadow: 0 0.125rem 0.25rem rgba($primary, 0.15);
+        }
+
+        &:not(:first-child):hover:not(.text-muted) {
+            // Since list-group items, except the first child, have no top border, this emulates the top
+            // border for the hovered state.
+            box-shadow: 0 (-$border-width) 0 $primary;
+        }
+
+        // Make entire li clickable/hoverable with ::before pseudo-element
+        .o_delivery_carrier_label:before {
+            position: absolute;
+            inset: 0;
+            content: '';
+            cursor: pointer;
+        }
+    }
+
+    // Position info icon above the ::before overlay
+    #boxo_info_icon {
+        position: relative;
+        z-index: 1;
+        cursor: help;
+        color: #6c757d;
+        transition: color 0.2s ease;
+        
+        &:hover {
+            color: $primary;
+        }
+    }
+
+    // Improve label styling
+    .o_delivery_carrier_label {
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        i {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            
+            &.fa-recycle {
+                color: #28a745;
+            }
+            
+            &.fa-trash-o {
+                color: #6c757d;
+            }
+        }
+    }
+
+    // Price badge styling
+    .o_wsale_delivery_price_badge {
+        font-weight: 600;
+        padding: 0.375rem 0.75rem;
+        background-color: #f8f9fa;
+        border-radius: 0.25rem;
+        white-space: nowrap;
+    }
+}
+
+// Header text styling
+#boxo_title {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    i {
+        font-size: 1.1rem;
+        color: #28a745;
+    }
+}
+
+// Alert messages styling
+#boxo_loading,
+#boxo_error {
+    border-radius: 0.375rem;
+    padding: 0.875rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    i {
+        flex-shrink: 0;
+    }
+
+    span {
+        flex-grow: 1;
+    }
+}
+
+#boxo_loading {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+    
+    i {
+        animation: spin 1s linear infinite;
+    }
+}
+
+#boxo_error {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Packaging options list
+.boxo-packaging-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    > li {
+        padding: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        margin-bottom: 0.75rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+            border-color: $primary;
+            background-color: rgba($primary, 0.02);
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        // Checked state
+        input[type="radio"]:checked ~ label {
+            color: $primary;
+            font-weight: 600;
+        }
+
+        input[type="radio"]:checked ~ .row {
+            border-color: $primary;
+        }
+    }
+}
+
+// Cart summary BOXO lines
+#boxo_deposit_line,
+#boxo_disposable_line {
+    &.boxo-line {
+        background-color: #f8f9fa;
+        
+        td {
+            padding: 0.875rem 0.5rem;
+            vertical-align: middle;
+            
+            &:first-child {
+                text-align: left;
+            }
+            
+            &:last-child {
+                text-align: right;
+            }
+        }
+
+        strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .text-muted {
+            font-size: 0.8rem;
+            opacity: 0.75;
+            margin-top: 0.25rem;
+            display: block;
+        }
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+    .o_boxo_packaging_form {
+        .o_outline {
+            padding: 0.875rem 0.5rem !important;
+        }
+
+        .o_delivery_carrier_label {
+            font-size: 0.95rem;
+            
+            i {
+                font-size: 1.1rem;
+            }
+        }
+
+        .o_wsale_delivery_price_badge {
+            font-size: 0.9rem;
+            padding: 0.25rem 0.5rem;
+        }
+    }
+
+    .boxo-packaging-options > li {
+        padding: 0.75rem;
+
+        .row {
+            gap: 0.5rem !important;
+
+            .col-auto {
+                width: 100% !important;
+                text-align: left !important;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .o_boxo_packaging_form {
+        #boxo_title {
+            font-size: 1rem;
+        }
+    }
+
+    .boxo-packaging-options {
+        > li {
+            padding: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    #boxo_deposit_line,
+    #boxo_disposable_line {
+        &.boxo-line {
+            td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.95rem;
+            }
+        }
+    }
+}
+
+// Tablet and up
+@media (min-width: 768px) {
+    .o_boxo_packaging_form {
+        .o_outline {
+            &:hover {
+                box-shadow: 0 0.25rem 0.5rem rgba($primary, 0.1);
+            }
+        }
+    }
+
+    .boxo-packaging-options > li {
+        .row {
+            flex-direction: row !important;
+            gap: 1.5rem !important;
+        }
+
+        .col-auto {
+            text-align: right !important;
+        }
+    }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+    .o_boxo_packaging_form {
+        .o_outline {
+            background-color: #2d3748;
+            border-color: #4a5568;
+
+            &:hover:not(.text-muted) {
+                background-color: #374151;
+                border-color: $primary;
+            }
+
+            .o_delivery_carrier_label {
+                color: #e2e8f0;
+            }
+
+            #boxo_info_icon {
+                color: #a0aec0;
+
+                &:hover {
+                    color: $primary;
+                }
+            }
+        }
+
+        .o_wsale_delivery_price_badge {
+            background-color: #3d4b5c;
+            color: #e2e8f0;
+        }
+    }
+
+    #boxo_title {
+        color: #e2e8f0;
+    }
+
+    #boxo_loading {
+        background-color: #c3e7f0;
+        border-color: #8dd9e8;
+        color: #0c5460;
+    }
+
+    #boxo_error {
+        background-color: #ffe69c;
+        border-color: #ffd966;
+        color: #5d4e37;
+    }
+
+    .boxo-packaging-options > li {
+        background-color: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+
+        &:hover {
+            border-color: $primary;
+            background-color: #374151;
+        }
+
+        input[type="radio"]:checked ~ label {
+            color: lighten($primary, 10%);
+        }
+    }
+
+    #boxo_deposit_line,
+    #boxo_disposable_line {
+        &.boxo-line {
+            background-color: #3d4b5c;
+
+            strong {
+                color: #e2e8f0;
+            }
+
+            .text-muted {
+                color: #a0aec0 !important;
+            }
+        }
+    }
+}
+
+// Print styles
+@media print {
+    .o_boxo_packaging_form {
+        display: none !important;
+    }
+}
+
+// Theme customization support - CSS variables
+:root {
+    --boxo-primary-color: #{$primary};
+    --boxo-success-color: #28a745;
+    --boxo-danger-color: #dc3545;
+    --boxo-info-color: #17a2b8;
+    --boxo-border-color: #dee2e6;
+    --boxo-text-color: #333;
+    --boxo-muted-color: #6c757d;
+}
+
+
+.boxo-packaging-container {
+    margin: 1.5rem 0;
+
+    .card {
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        transition: box-shadow 0.3s ease;
+
+        &:hover {
+            box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 1rem 1.25rem;
+
+        h5 {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        i.fa-box {
+            color: #28a745;
+        }
+    }
+
+    .card-body {
+        padding: 1.25rem;
+    }
+}
+
+.boxo-packaging-options {
+    .boxo-option {
+        padding: 1rem;
+        border: 2px solid #dee2e6;
+        border-radius: 0.375rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+
+        &:hover {
+            border-color: #adb5bd;
+            background-color: #f8f9fa;
+        }
+
+        .form-check-input {
+            margin-top: 0.5rem;
+            cursor: pointer;
+
+            &:checked {
+                background-color: #28a745;
+                border-color: #28a745;
+            }
+        }
+
+        .form-check-label {
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+
+        &:has(.form-check-input:checked) {
+            border-color: #28a745;
+            background-color: #f0f9f4;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.1);
+        }
+
+        .badge {
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
+            font-weight: 600;
+        }
+
+        .text-muted.small {
+            font-size: 0.8125rem;
+            margin-top: 0.25rem;
+        }
+    }
+}
+
+#boxo_info_link {
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.8;
+    }
+
+    i.fa-info-circle {
+        color: #007bff;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: #0056b3;
+        }
+    }
+}
+
+#boxo_loading,
+#boxo_error {
+    border-radius: 0.375rem;
+    padding: 0.75rem 1rem;
+
+    i {
+        margin-right: 0.5rem;
+    }
+}
+
+#boxo_loading {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+#boxo_error {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+}
+
+// Cart summary BOXO lines
+.boxo-line,
+.boxo-cart-line {
+    td {
+        padding: 0.75rem 0.5rem;
+        border-top: 1px solid #dee2e6;
+    }
+
+    strong {
+        color: #333;
+    }
+
+    .text-muted {
+        font-size: 0.8125rem;
+    }
+
+    i.fa-box {
+        &.text-success {
+            color: #28a745 !important;
+        }
+
+        &.text-info {
+            color: #17a2b8 !important;
+        }
+    }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .boxo-packaging-container {
+        margin: 1rem 0;
+
+        .card-body {
+            padding: 1rem;
+        }
+    }
+
+    .boxo-packaging-options {
+        .boxo-option {
+            padding: 0.75rem;
+
+            .d-flex {
+                flex-direction: column !important;
+
+                > div:last-child {
+                    margin-top: 0.5rem;
+                    text-align: left !important;
+                }
+            }
+        }
+    }
+}
+
+// Dark mode support (if website uses dark theme)
+@media (prefers-color-scheme: dark) {
+    .boxo-packaging-container {
+        .card {
+            background-color: #2d3748;
+            border-color: #4a5568;
+
+            .card-header {
+                background-color: #1a202c;
+                border-bottom-color: #4a5568;
+
+                h5 {
+                    color: #e2e8f0;
+                }
+            }
+        }
+
+        .boxo-packaging-options {
+            .boxo-option {
+                border-color: #4a5568;
+                color: #e2e8f0;
+
+                &:hover {
+                    border-color: #718096;
+                    background-color: #2d3748;
+                }
+
+                &:has(.form-check-input:checked) {
+                    background-color: rgba(40, 167, 69, 0.15);
+                }
+
+                strong {
+                    color: #e2e8f0;
+                }
+
+                .text-muted {
+                    color: #a0aec0 !important;
+                }
+            }
+        }
+    }
+}
+
+// Print styles
+@media print {
+    .boxo-packaging-container {
+        display: none !important;
+    }
+}

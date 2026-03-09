@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Email Template for Reusable Packaging Instructions -->
+        <record id="email_template_boxo_reusable_instructions" model="mail.template">
+            <field name="name">BOXO Return: Reusable Packaging Instructions</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">Your Reusable Packaging - Return Instructions</field>
+            <field name="email_from">${(object.company_id.email or user.email_formatted) | safe}</field>
+            <field name="email_to">${object.partner_id.email | safe}</field>
+            <field name="lang">${object.partner_id.lang}</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+<div style="margin: 0; padding: 0; font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" style="padding: 30px 40px; background-color: #28a745; border-radius: 8px 8px 0 0;">
+                            <h1 style="margin: 0; color: #ffffff; font-size: 24px; font-weight: bold;">
+                                Reusable Packaging
+                            </h1>
+                        </td>
+                    </tr>
+
+                    <!-- Greeting -->
+                    <tr>
+                        <td style="padding: 30px 40px 20px 40px;">
+                            <p style="margin: 0 0 15px 0; font-size: 16px;">
+                                Dear ${object.partner_id.name.split()[0] if object.partner_id.name else 'Customer'},
+                            </p>
+                            <p style="margin: 0 0 15px 0; line-height: 1.6;">
+                                Thank you for choosing reusable packaging for your order <strong>${object.name}</strong>!
+                                Your environmentally conscious choice helps reduce waste and supports sustainable commerce.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Order Info -->
+                    <tr>
+                        <td style="padding: 0 40px 20px 40px;">
+                            <table border="0" cellpadding="10" cellspacing="0" width="100%" style="background-color: #f8f9fa; border-radius: 6px;">
+                                <tr>
+                                    <td>
+                                        <strong>Order Number:</strong> ${object.name}<br/>
+                                        <strong>Order Date:</strong> ${format_date(object.date_order, lang_code=object.partner_id.lang)}<br/>
+                                        % set boxo_line = object.order_line.filtered(lambda l: l.is_boxo)
+                                        % if boxo_line:
+                                        <strong>Deposit Amount:</strong> €${'%.2f' % boxo_line[0].price_subtotal}
+                                        % endif
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Instructions -->
+                    <tr>
+                        <td style="padding: 0 40px 20px 40px;">
+                            <h2 style="margin: 0 0 15px 0; color: #28a745; font-size: 18px;">
+                                How to Return Your Packaging
+                            </h2>
+                            <ol style="margin: 0; padding-left: 20px; line-height: 1.8;">
+                                <li>After unpacking your order, keep the packaging clean and intact.</li>
+                                <li>Fold the packaging according to the instructions on the box.</li>
+                                <li>Drop off the packaging at any return point near you.</li>
+                                <li>Your deposit will be automatically refunded within 5-7 business days.</li>
+                            </ol>
+                        </td>
+                    </tr>
+
+                    <!-- Find Return Points -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                                <tr>
+                                    <td align="center" style="padding: 20px 0;">
+                                        <a href="https://www.boxo.nu/return-points" target="_blank"
+                                           style="display: inline-block; padding: 12px 30px; background-color: #28a745; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;">
+                                            Find Return Points Near You
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Important Notes -->
+                    <tr>
+                        <td style="padding: 0 40px 30px 40px;">
+                            <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 4px;">
+                                <strong style="color: #856404;">Important:</strong>
+                                <ul style="margin: 10px 0 0 0; padding-left: 20px; color: #856404;">
+                                    <li>Return the packaging within 30 days to receive your full deposit back.</li>
+                                    <li>Packaging must be clean and undamaged.</li>
+                                    <li>Keep the QR code on the packaging visible and intact.</li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 40px 30px 40px; border-top: 1px solid #dee2e6;">
+                            <p style="margin: 0 0 10px 0; line-height: 1.6;">
+                                Questions about returning your packaging?<br/>
+                                Contact us at <a href="mailto:${object.company_id.email or 'support@example.com'}" style="color: #28a745;">${object.company_id.email or 'support@example.com'}</a>
+                            </p>
+                            <p style="margin: 0; color: #6c757d; font-size: 12px;">
+                                Thank you for helping us create a more sustainable future!
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div>
+            </field>
+        </record>
+
+        <!-- Set the template in configuration -->
+        <record id="config_boxo_instruction_email_template" model="ir.config_parameter">
+            <field name="key">boxo_return.instruction_email_template_id</field>
+            <field name="value" ref="email_template_boxo_reusable_instructions"/>
+        </record>
+
+    </data>
+</odoo>

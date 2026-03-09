@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add BOXO Return section to Website Settings -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.boxo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='website']" position="inside">
+                <block title="BOXO Return" id="boxo_return_settings" invisible="not website_id">
+
+                    <setting id="boxo_enable_setting" string="BOXO Return" help="Enable BOXO Return packaging options on this website">
+                        <field name="boxo_enabled"/>
+                    </setting>
+
+                    <setting id="boxo_test_mode_setting" string="Test Mode" invisible="not boxo_enabled" help="Skip API postcode validation for testing">
+                        <field name="boxo_test_mode"/>
+                        <div class="text-muted" invisible="not boxo_test_mode">
+                            <i class="fa fa-warning text-warning"/> Test mode is enabled. API postcode validation is bypassed.
+                        </div>
+                    </setting>
+
+                    <setting/>
+
+                    <setting id="boxo_countries_setting" string="Allowed Countries" invisible="not boxo_enabled" help="Countries where BOXO Return is available">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="boxo_country_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="Leave empty to allow all countries"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_default_packaging_setting" string="Default Packaging" invisible="not boxo_enabled" help="Pre-selected packaging option in checkout">
+                        <div class="content-group">
+                            <div class="mt16">
+                                <field name="boxo_default_packaging" widget="radio" class="o_light_label" 
+                                       options="{'horizontal': true}"/>
+                                <!-- Note: 'none' option exists in code but is hidden from UI for now -->
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_api_setting" string="BOXO API" invisible="not boxo_enabled" help="Configure BOXO API credentials and endpoint">
+                        <div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_api_key">API Key</label>
+                                <field name="boxo_api_key" password="True" class="col-6"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_api_url">API URL</label>
+                                <field name="boxo_api_url" class="col-6"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_deposit_setting" string="Reusable Deposit" invisible="not boxo_enabled" help="Configure deposit amount for reusable packaging">
+                        <div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_deposit_amount">Deposit Amount (no VAT)</label>
+                                <field name="boxo_deposit_amount" class="col-6"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_deposit_product_id">Deposit Product</label>
+                                <field name="boxo_deposit_product_id" options="{'no_create': True}" class="col-6"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_disposable_setting" string="Disposable Surcharge" invisible="not boxo_enabled" help="Add a surcharge for disposable packaging">
+                        <field name="boxo_disposable_surcharge_enabled"/>
+                        <div invisible="not boxo_disposable_surcharge_enabled">
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_disposable_surcharge_amount">Surcharge Amount (with VAT)</label>
+                                <field name="boxo_disposable_surcharge_amount" class="col-6"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_disposable_product_id">Surcharge Product</label>
+                                <field name="boxo_disposable_product_id" options="{'no_create': True}" class="col-6"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_product_eligibility_setting" string="Product Eligibility" invisible="not boxo_enabled" help="Control which products can be shipped in reusable packaging">
+                        <div>
+                            <div class="content-group">
+                                <div class="mt16">
+                                    <field name="boxo_product_allow_mode" widget="radio"/>
+                                </div>
+                            </div>
+                            <div class="content-group row mt16">
+                                <field name="boxo_excluded_product_ids" widget="many2many_tags" options="{'no_create': True}" invisible="boxo_product_allow_mode != 'exclude'"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <field name="boxo_included_product_ids" widget="many2many_tags" options="{'no_create': True}" invisible="boxo_product_allow_mode != 'include'"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_max_products">Max Products for Reusable Packaging</label>
+                                <field name="boxo_max_products" class="col-6"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_email_setting" string="Instruction Email" invisible="not boxo_enabled" help="Configure email sent to customers with reusable packaging">
+                        <div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_instruction_email_template_id">Instruction Email Template</label>
+                                <field name="boxo_instruction_email_template_id" domain="[('model', '=', 'sale.order')]" class="col-6"/>
+                            </div>
+                            <div class="content-group row mt16">
+                                <label class="col-4" for="boxo_instruction_email_days">Send Email After (Days)</label>
+                                <field name="boxo_instruction_email_days" class="col-6"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting id="boxo_ui_customization_setting" string="Info Tooltip" invisible="not boxo_enabled" help="Customize tooltip text shown when hovering over the info icon">
+                        <div class="content-group row mt16">
+                            <label class="col-4" for="boxo_info_tooltip">Tooltip Text</label>
+                            <field name="boxo_info_tooltip" class="col-6" placeholder="Tooltip text shown on hover" widget="text"/>
+                        </div>
+                    </setting>
+
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

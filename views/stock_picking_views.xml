@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Stock Picking Form View - Add BOXO packaging info -->
+    <record id="view_picking_form_boxo" model="ir.ui.view">
+        <field name="name">stock.picking.form.boxo</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Add BOXO info fields (hidden, used by reports and tree view) -->
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="boxo_packaging_type" invisible="1"/>
+                <field name="boxo_packaging_display" invisible="1"/>
+            </xpath>
+
+            <!-- Add BOXO packaging as a group in other info -->
+            <xpath expr="//page[@name='extra']" position="inside">
+                <group string="Packaging Information" invisible="not boxo_packaging_type" colspan="4">
+                    <field name="boxo_packaging_type" readonly="1"/>
+                    <field name="boxo_packaging_display" string="Status" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock Picking Tree View - Add BOXO column -->
+    <record id="view_picking_tree_boxo" model="ir.ui.view">
+        <field name="name">stock.picking.tree.boxo</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="boxo_packaging_display" optional="show" string="Packaging"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock Picking Search View - Add BOXO filters -->
+    <record id="view_picking_search_boxo" model="ir.ui.view">
+        <field name="name">stock.picking.search.boxo</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter string="Reusable Packaging" name="boxo_reusable"
+                        domain="[('boxo_packaging_type', '=', 'reusable')]"/>
+                <filter string="Disposable Packaging" name="boxo_disposable"
+                        domain="[('boxo_packaging_type', '=', 'disposable')]"/>
+                <filter string="With Packaging" name="boxo_any"
+                        domain="[('boxo_packaging_type', '!=', False)]"/>
+                <separator/>
+                <filter string="Packaging Type" name="groupby_boxo_packaging"
+                        context="{'group_by': 'boxo_packaging_type'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Stock Picking Report - Add BOXO info to delivery slip -->
+    <record id="report_delivery_document_boxo" model="ir.ui.view">
+        <field name="name">report.stock.report_delivery_document.boxo</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.report_delivery_document"/>
+        <field name="arch" type="xml">
+            <!-- Add BOXO packaging alert in header section -->
+            <xpath expr="//div[@name='div_outgoing_address']" position="after">
+                <div t-if="o.boxo_packaging_type" class="alert alert-info mb-3" style="border-left: 4px solid #17a2b8;">
+                    <strong>
+                        <i t-attf-class="fa fa-lg fa-{{ 'recycle' if o.boxo_packaging_type == 'reusable' else 'trash-o' }} me-2"/>
+                        <span t-if="o.boxo_packaging_type == 'reusable'">
+                            Reusable Packaging - Customer Must Return
+                        </span>
+                        <span t-if="o.boxo_packaging_type == 'disposable'">
+                            Disposable Packaging
+                        </span>
+                    </strong>
+                    <div class="mt-2" t-if="o.boxo_packaging_type == 'reusable'">
+                        <small>
+                            <strong>Instructions:</strong> This shipment uses reusable packaging. 
+                            The customer will receive return instructions via email.
+                            Ensure all packaging materials are included in the shipment.
+                        </small>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <!-- 
+        This file only loads if the 'delivery' module is installed.
+        If delivery.view_delivery_carrier_form doesn't exist, this view is simply skipped.
+    -->
+
+    <!-- Extend Delivery Carrier Form View -->
+    <record id="view_delivery_carrier_form_boxo" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.boxo</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <!-- Add BOXO settings in a new page/tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Reusable Packaging" name="boxo_packaging">
+                    <group>
+                        <group string="Reusable Packaging Settings">
+                            <field name="boxo_enabled"/>
+                            <field name="boxo_note" 
+                                   invisible="not boxo_enabled"
+                                   placeholder="Optional instructions for warehouse staff when using BOXO packaging with this carrier..."/>
+                        </group>
+                        <group string="Information">
+                            <div class="alert alert-info" role="alert" invisible="not boxo_enabled">
+                                <strong>Reusable Packeging Enabled</strong>
+                                <p class="mb-0">
+                                    Customers can choose reusable BOXO packaging when using this delivery method.
+                                </p>
+                            </div>
+                            <div class="alert alert-warning" role="alert" invisible="boxo_enabled">
+                                <strong>Reusable Disabled</strong>
+                                <p class="mb-0">
+                                    Reusable packaging is not available for this delivery method.
+                                    This is useful for pickup in store or carriers that don't support reusable packaging.
+                                </p>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

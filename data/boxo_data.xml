@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Product Category for BOXO -->
+    <record id="product_category_boxo" model="product.category">
+        <field name="parent_id" ref="product.product_category_all"/>
+        <field name="name">Packaging</field>
+    </record>
+
+    <!-- Deposit Product (No VAT) -->
+    <record id="product_product_boxo_deposit" model="product.product">
+        <field name="name">Reusable Packaging Deposit</field>
+        <field name="default_code">DEPOSIT</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="boxo_return.product_category_boxo"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">3.95</field>
+        <field name="invoice_policy">order</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>  <!-- No taxes for deposit -->
+        <field name="description">Deposit for BOXO reusable packaging. Refundable upon return.</field>
+    </record>
+
+    <!-- Disposable Surcharge Product (With VAT) -->
+    <record id="product_product_boxo_disposable" model="product.product">
+        <field name="name">Disposable Packaging Surcharge</field>
+        <field name="default_code">DISPOSABLE</field>
+        <field name="type">service</field>
+        <field name="categ_id" ref="boxo_return.product_category_boxo"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">0.25</field>
+        <field name="invoice_policy">order</field>
+        <field name="description">Surcharge for disposable packaging.</field>
+    </record>
+
+    <!-- Default tooltip text as config parameter (for easy translation) -->
+    <record id="config_boxo_default_tooltip_text" model="ir.config_parameter">
+        <field name="key">boxo_return.default_tooltip_text</field>
+        <field name="value">We send your order in reusable shipping packaging. Return the packaging at a drop-off point near you and immediately receive your deposit of €3.95 back. Click for more information.</field>
+    </record>
+
+</odoo>

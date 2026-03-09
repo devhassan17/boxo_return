@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Sale Order Form View - Add BOXO field for tracking -->
+    <record id="view_order_form_boxo" model="ir.ui.view">
+        <field name="name">sale.order.form.boxo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add BOXO packaging type field for tracking (hidden, used by tree view and chatter) -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="boxo_packaging_type" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order Tree View - Add BOXO column -->
+    <record id="view_quotation_tree_boxo" model="ir.ui.view">
+        <field name="name">sale.order.tree.boxo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="after">
+                <field name="boxo_packaging_type" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order Search View - Add BOXO filters -->
+    <record id="view_sales_order_filter_boxo" model="ir.ui.view">
+        <field name="name">sale.order.search.boxo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter string="Reusable" name="boxo_reusable"
+                        domain="[('boxo_packaging_type', '=', 'reusable')]"/>
+                <filter string="Disposable" name="boxo_disposable"
+                        domain="[('boxo_packaging_type', '=', 'disposable')]"/>
+                <filter string="With Packaging" name="boxo_any"
+                        domain="[('boxo_packaging_type', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='order_month']" position="after">
+                <filter string="Packaging Type" name="groupby_boxo_packaging"
+                        context="{'group_by': 'boxo_packaging_type'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Portal Sale Order - Add BOXO info -->
+    <record id="sale_order_portal_content_boxo" model="ir.ui.view">
+        <field name="name">sale.order.portal.content.boxo</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_portal_content"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='introduction']" position="after">
+                <div class="alert alert-info" t-if="sale_order.boxo_packaging_type">
+                    <strong>
+                        <i class="fa fa-box me-2"/>
+                        <span t-if="sale_order.boxo_packaging_type == 'reusable'">
+                            Reusable Packaging
+                        </span>
+                        <span t-if="sale_order.boxo_packaging_type == 'disposable'">
+                            Disposable Packaging
+                        </span>
+                    </strong>
+                    <div t-if="sale_order.boxo_packaging_type == 'reusable'" class="mt-2">
+                        <p class="mb-1">
+                            Your order will be shipped in reusable packaging.
+                        </p>
+                        <t t-set="boxo_line" t-value="sale_order.order_line.filtered(lambda l: l.is_boxo)"/>
+                        <p class="mb-0" t-if="boxo_line">
+                            <strong>Deposit:</strong>
+                            <span t-esc="boxo_line[0].price_subtotal"
+                                  t-options="{'widget': 'monetary', 'display_currency': sale_order.currency_id}"/>
+                            (refundable upon return)
+                        </p>
+                    </div>
+                    <div t-if="sale_order.boxo_packaging_type == 'disposable'" class="mt-2">
+                        <p class="mb-1">
+                            Your order will be shipped in disposable packaging.
+                        </p>
+                        <t t-set="boxo_line" t-value="sale_order.order_line.filtered(lambda l: l.is_boxo)"/>
+                        <p class="mb-0" t-if="boxo_line">
+                            <strong>Packaging fee:</strong>
+                            <span t-esc="boxo_line[0].price_subtotal"
+                                  t-options="{'widget': 'monetary', 'display_currency': sale_order.currency_id}"/>
+                        </p>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
