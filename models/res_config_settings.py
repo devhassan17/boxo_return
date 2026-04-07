@@ -21,7 +21,6 @@ class ResConfigSettings(models.TransientModel):
     boxo_excluded_product_ids = fields.Many2many(related='website_id.boxo_excluded_product_ids', readonly=False,)
     boxo_included_product_ids = fields.Many2many(related='website_id.boxo_included_product_ids', readonly=False)
     boxo_max_products = fields.Integer(related='website_id.boxo_max_products', readonly=False)
-    boxo_info_tooltip = fields.Char(related='website_id.boxo_info_tooltip', readonly=False)
     boxo_info_url = fields.Char(related='website_id.boxo_info_url', readonly=False)
     boxo_instruction_email_template_id = fields.Many2one(related='website_id.boxo_instruction_email_template_id', readonly=False)
     boxo_instruction_email_days = fields.Integer(related='website_id.boxo_instruction_email_days', readonly=False)

@@ -114,10 +114,10 @@
                         </div>
                     </setting>
 
-                    <setting id="boxo_ui_customization_setting" string="Info Tooltip" invisible="not boxo_enabled" help="Customize tooltip text shown when hovering over the info icon">
+                    <setting id="boxo_ui_customization_setting" string="Info Tooltip" invisible="not boxo_enabled" help="Configure the URL behind the tooltip info link">
                         <div class="content-group row mt16">
-                            <label class="col-4" for="boxo_info_tooltip">Tooltip Text</label>
-                            <field name="boxo_info_tooltip" class="col-6" placeholder="Tooltip text shown on hover" widget="text"/>
+                            <label class="col-4" for="boxo_info_url">Info URL</label>
+                            <field name="boxo_info_url" class="col-6" placeholder="https://boxo.nu/inleverpunten/"/>
                         </div>
                     </setting>
 

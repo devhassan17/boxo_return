@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'BOXO Return',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'category': 'Website/eCommerce',
     'summary': 'Reusable and disposable packaging options with BOXO Return integration for Odoo eCommerce',
     'description': ' ', # Non-empty string to avoid loading the README file.

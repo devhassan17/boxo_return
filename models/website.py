@@ -62,7 +62,7 @@ class Website(models.Model):
             ('disposable', 'Disposable')
         ],
         string='Default Packaging Type',
-        default='reusable',  # Changed default from 'none' to 'reusable'
+        default='disposable',
         help='Default packaging type pre-selected at checkout'
     )
 
@@ -134,15 +134,10 @@ class Website(models.Model):
     )
 
     # UI Customization
-    boxo_info_tooltip = fields.Char(
-        string='Info Tooltip',
-        translate=True,
-        help='Tooltip text shown when hovering over the info icon'
-    )
-
     boxo_info_url = fields.Char(
-        string='Info Page URL',
-        help='URL for the information page (leave empty to disable the clickable link)'
+        string='Info URL',
+        default='https://boxo.nu/inleverpunten/',
+        help='URL for the tooltip info link (shown behind "Click for more information")'
     )
 
     # Email Configuration

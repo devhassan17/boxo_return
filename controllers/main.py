@@ -2,7 +2,7 @@
 
 import logging
 
-from odoo import http, _
+from odoo import http
 from odoo.http import request
 from odoo.modules.module import get_manifest
 
@@ -27,7 +27,7 @@ class BoxoController(http.Controller):
                 _logger.warning('[BOXO v%s] No active order found', BOXO_VERSION)
                 return {
                     'success': False,
-                    'error': _('No active order found'),
+                    'error': 'No active order found',
                 }
 
             _logger.info('[BOXO v%s] Checking eligibility for order %s', BOXO_VERSION, order.name or order.id)
@@ -41,7 +41,7 @@ class BoxoController(http.Controller):
                 return {
                     'success': True,
                     'eligible': False,
-                    'reason': _('BOXO Return not enabled'),
+                    'reason': 'BOXO Return not enabled',
                     'default_packaging': 'none',
                     'current_packaging': '',
                 }
@@ -86,7 +86,7 @@ class BoxoController(http.Controller):
                 _logger.warning('[BOXO v%s] Cannot set packaging - not enabled', BOXO_VERSION)
                 return {
                     'success': False,
-                    'error': _('BOXO Return is not enabled'),
+                    'error': 'BOXO Return is not enabled',
                 }
 
             order = request.website.sale_get_order()
@@ -95,7 +95,7 @@ class BoxoController(http.Controller):
                 _logger.warning('[BOXO v%s] Cannot set packaging - no active order', BOXO_VERSION)
                 return {
                     'success': False,
-                    'error': _('No active order found'),
+                    'error': 'No active order found',
                 }
 
             _logger.info('[BOXO v%s] Setting packaging %s for order %s', BOXO_VERSION, packaging_type, order.name or order.id)
@@ -105,7 +105,7 @@ class BoxoController(http.Controller):
                 _logger.warning('[BOXO v%s] Invalid packaging type: %s', BOXO_VERSION, packaging_type)
                 return {
                     'success': False,
-                    'error': _('Invalid packaging type'),
+                    'error': 'Invalid packaging type',
                 }
 
             # Check if reusable is allowed
@@ -150,9 +150,7 @@ class BoxoController(http.Controller):
                     'enabled': False,
                 }
 
-            # Get tooltip text (translatable field)
-            tooltip_text = website.boxo_info_tooltip or ''
-            info_url = website.boxo_info_url or ''
+            info_url = website.boxo_info_url or 'https://boxo.nu/inleverpunten/'
 
             # Get amounts and format as HTML (like delivery module)
             Monetary = request.env['ir.qweb.field.monetary']
@@ -178,18 +176,11 @@ class BoxoController(http.Controller):
                 'enabled': True,
                 'config': {
                     'version': BOXO_VERSION,
-                    'tooltip_text': tooltip_text,
                     'info_url': info_url,
                     'deposit_amount_html': deposit_amount_html,
                     'disposable_surcharge_enabled': disposable_surcharge_enabled and disposable_surcharge_amount > 0,
                     'disposable_amount_html': disposable_amount_html,
                     'default_packaging': default_packaging,
-                    # Translatable labels
-                    'label_title': _('Choose a packaging'),
-                    'label_reusable': _('Reusable (deposit)'),
-                    'label_disposable': _('Disposable'),
-                    'label_loading': _('Loading...'),
-                    'label_checking': _('Checking availability...'),
                 }
             }
 

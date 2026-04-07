@@ -52,61 +52,24 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
     },
 
     /**
-     * Update tooltip and amounts from server configuration.
+     * Update amounts from server configuration.
+     * Text labels are translated via QWeb arch_db translations (nl.po).
+     * Tooltip text is static in the template and translated via .po files.
      */
     _updateUITexts() {
         const config = this.boxoConfig;
 
-        // Update translatable labels
-        if (config.label_title) {
-            $('#boxo_title').text(config.label_title);
-        }
-        if (config.label_reusable) {
-            $('#boxo_reusable_label').text(config.label_reusable);
-        }
-        if (config.label_disposable) {
-            $('#boxo_disposable_label').text(config.label_disposable);
-        }
-
-        // Update tooltip (if configured)
-        if (config.tooltip_text) {
-            const iconElement = document.getElementById('boxo_info_icon');
-            if (iconElement) {
-                // Initialize Bootstrap 5 tooltip
-                iconElement.setAttribute('data-bs-toggle', 'tooltip');
-                iconElement.setAttribute('data-bs-placement', 'top');
-                iconElement.setAttribute('data-bs-title', config.tooltip_text);
-                iconElement.setAttribute('title', config.tooltip_text);
-
-                // Initialize tooltip using Bootstrap 5 API
-                if (typeof window.bootstrap !== 'undefined' && window.bootstrap.Tooltip) {
-                    // Dispose existing tooltip if any
-                    const existingTooltip = window.bootstrap.Tooltip.getInstance(iconElement);
-                    if (existingTooltip) {
-                        existingTooltip.dispose();
-                    }
-                    // Create new tooltip with click trigger (since hover is blocked by ::before overlay)
-                    new window.bootstrap.Tooltip(iconElement, {
-                        placement: 'top',
-                        trigger: 'click',
-                        delay: { show: 0, hide: 100 }  // Show instantly, hide after 100ms
-                    });
-
-                    // Add click handler to navigate to info URL if configured
-                    iconElement.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        e.preventDefault();
-                        if (config.info_url) {
-                            window.open(config.info_url, '_blank');
-                        }
-                    });
-                }
+        // Initialize Bootstrap 5 tooltip on the info link (text comes from template title attribute)
+        const linkElement = document.getElementById('boxo_info_link');
+        if (linkElement && typeof window.bootstrap !== 'undefined' && window.bootstrap.Tooltip) {
+            const existingTooltip = window.bootstrap.Tooltip.getInstance(linkElement);
+            if (existingTooltip) {
+                existingTooltip.dispose();
             }
-        }
-
-        // Update amounts with formatted HTML (from server, like delivery module)
-        if (config.deposit_amount_html) {
-            $('#boxo_deposit_amount').html(config.deposit_amount_html);
+            new window.bootstrap.Tooltip(linkElement, {
+                placement: 'top',
+                trigger: 'hover focus',
+            });
         }
 
         // Show/hide disposable amount based on config
@@ -127,11 +90,14 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
         const error = $('#boxo_error');
         const options = $('#boxo_packaging_options');
 
-        // Show loading
-        loading.show();
-        error.hide();
-        options.hide();
-        widget.show();
+        // If the widget is already visible and showing options, keep it visible
+        // during re-checks to prevent flicker. Only hide on initial load.
+        const isRecheck = widget.is(':visible') && options.is(':visible');
+        if (!isRecheck) {
+            loading.hide();
+            error.hide();
+            options.hide();
+        }
 
         try {
             const result = await rpc('/shop/boxo/check_eligibility', {});
@@ -147,7 +113,7 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
                 console.info(`[BOXO v${this.version}] Not eligible: ${result.reason}`);
                 this._showError(result.reason || 'Reusable packaging is not available for this order');
                 widget.hide();
-                
+
                 // If there was a packaging selection before, remove it from the order
                 if (result.current_packaging) {
                     console.info(`[BOXO v${this.version}] Removing packaging from order: ${result.current_packaging}`);
@@ -156,12 +122,15 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
                 return;
             }
 
-            // Show BOXO widget
+            // Show BOXO widget only after eligibility confirmed
             console.info(`[BOXO v${this.version}] Order eligible`);
-            widget.show();
-            loading.hide();
-            error.hide();
             options.show();
+            // Smooth reveal to prevent layout shift flicker on first load
+            if (widget.is(':visible')) {
+                widget.show();
+            } else {
+                widget.slideDown(200);
+            }
 
             // Only set default selection if no selection has been made yet
             const currentlySelected = $('input[name="boxo_packaging"]:checked').val();
@@ -184,6 +153,7 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
                         $radio.prop('checked', true);
                         
                         // If this is a new default (not from order), set it on the server
+                        // and refresh the cart summary to show the new line item.
                         if (!result.current_packaging && result.default_packaging) {
                             console.info(`[BOXO v${this.version}] Applying default packaging: ${selectedValue}`);
                             this._setPackaging(selectedValue);
@@ -215,7 +185,12 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
     /**
      * Handle delivery method changes and re-check eligibility.
      */
-    _onDeliveryMethodChange() {
+    _onDeliveryMethodChange(ev) {
+        // Ignore clicks originating from within the BOXO packaging widget itself
+        // to prevent unnecessary eligibility rechecks when the user changes packaging type.
+        if (ev && ev.currentTarget && ev.currentTarget.closest('#boxo_packaging_widget')) {
+            return;
+        }
         // Re-check immediately when delivery method changes
         clearTimeout(this._deliveryChangeTimeout);
         this._deliveryChangeTimeout = setTimeout(() => {
@@ -236,8 +211,8 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
         if (ev.target.closest('label')) {
             return;
         }
-        // Don't trigger radio if clicking on the info icon
-        if (ev.target.id === 'boxo_info_icon' || ev.target.closest('#boxo_info_icon')) {
+        // Don't trigger radio if clicking on the info link
+        if (ev.target.id === 'boxo_info_link' || ev.target.closest('#boxo_info_link')) {
             return;
         }
         const radio = ev.currentTarget.querySelector('input[name="boxo_packaging"]');
@@ -282,8 +257,11 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
 
     /**
      * Set packaging on server and update cart.
+     * @param {string} packagingType - 'reusable', 'disposable', or 'none'
+     * @param {Object} [options={}]
+     * @param {boolean} [options.skipRefresh=false] - Skip full page refresh (used on initial load)
      */
-    async _setPackaging(packagingType) {
+    async _setPackaging(packagingType, options = {}) {
         try {
             const result = await rpc('/shop/boxo/set_packaging', {
                 packaging_type: packagingType
@@ -296,7 +274,7 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
             }
 
             // Update cart summary (like delivery method does)
-            this._updateCartSummary(result);
+            await this._updateCartSummary(result, options);
 
         } catch (error) {
             console.error(`[BOXO v${this.version}] Error setting packaging:`, error);
@@ -319,7 +297,7 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
             }
 
             // Update cart summary
-            this._updateCartSummary(result);
+            await this._updateCartSummary(result);
             
             // Uncheck any selected radio buttons
             $('input[name="boxo_packaging"]').prop('checked', false);
@@ -331,8 +309,14 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
 
     /**
      * Update order summary with new amounts.
+     * Refreshes the full cart summary section so that changed product lines
+     * (e.g. swapped BOXO deposit / surcharge products) are reflected.
+     * @param {Object} result - Server response with formatted amounts
+     * @param {Object} [options={}]
+     * @param {boolean} [options.skipRefresh=false] - Only update totals, skip full DOM refresh
      */
-    _updateCartSummary(result) {
+    async _updateCartSummary(result, options = {}) {
+        // Quick-update the totals immediately for perceived responsiveness
         const amountUntaxed = document.querySelector('#order_total_untaxed .monetary_field');
         const amountTax = document.querySelector('#order_total_taxes .monetary_field');
         const amountTotal = document.querySelectorAll(
@@ -347,6 +331,46 @@ publicWidget.registry.BoxoCheckout = publicWidget.Widget.extend({
         }
         if (amountTotal && result.amount_total) {
             amountTotal.forEach(total => total.innerHTML = result.amount_total);
+        }
+
+        // Reload the cart summary section so that individual order lines
+        // (including the swapped BOXO product) are re-rendered from the server.
+        // Skip on initial load (skipRefresh) to avoid flicker on a freshly loaded page.
+        if (!options.skipRefresh) {
+            try {
+                const response = await fetch(window.location.href);
+                if (!response.ok) return;
+                const html = await response.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+
+                // Refresh the cart summary sidebar
+                const cartSummary = document.querySelector('#o_cart_summary');
+                const newCartSummary = doc.querySelector('#o_cart_summary');
+                if (cartSummary && newCartSummary) {
+                    cartSummary.innerHTML = newCartSummary.innerHTML;
+                }
+
+                // Refresh cart products table body (preserves accordion open/closed state)
+                const cartProducts = document.querySelector('#cart_products tbody');
+                const newCartProducts = doc.querySelector('#cart_products tbody');
+                if (cartProducts && newCartProducts) {
+                    cartProducts.innerHTML = newCartProducts.innerHTML;
+                }
+
+                // Update item count in accordion header (first span inside .d-flex.flex-wrap)
+                const itemCountEl = document.querySelector(
+                    '#o_wsale_total_accordion .accordion-button .d-flex span:first-child'
+                );
+                const newItemCountEl = doc.querySelector(
+                    '#o_wsale_total_accordion .accordion-button .d-flex span:first-child'
+                );
+                if (itemCountEl && newItemCountEl) {
+                    itemCountEl.textContent = newItemCountEl.textContent;
+                }
+            } catch (e) {
+                console.warn(`[BOXO v${this.version}] Could not refresh cart summary:`, e);
+            }
         }
     },
 

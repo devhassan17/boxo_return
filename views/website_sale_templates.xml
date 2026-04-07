@@ -38,16 +38,23 @@
                                              alt="Reusable" 
                                              class="me-1" 
                                              style="width: 20px; height: 20px; vertical-align: text-bottom;"/>
-                                        <span id="boxo_reusable_label">Reusable (deposit)</span>
-                                        <i class="fa fa-info-circle text-muted ms-1"
-                                           id="boxo_info_icon"
-                                           style="cursor: help;"/>
+                                        <span id="boxo_reusable_label">Reusable</span>
+                                        <a t-att-href="website.boxo_info_url or 'https://boxo.nu/inleverpunten/'"
+                                           id="boxo_info_link"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           data-bs-toggle="tooltip"
+                                           data-bs-placement="top"
+                                           title="Yes, there is a drop-off point near you! Return the packaging at a drop-off point and immediately receive your deposit (€3.95) back. Click for more information."
+                                           ><i class="fa fa-info-circle ms-1"
+                                               id="boxo_info_icon"
+                                               style="cursor: pointer;"/></a>
                                     </label>
                                 </div>
                             </div>
                             <div class="col col-auto">
                                         <span class="o_wsale_delivery_price_badge float-end fw-bold" id="boxo_deposit_amount" name="price">
-                                            Loading...
+                                            Deposit
                                         </span>
                             </div>
                         </div>
@@ -66,7 +73,6 @@
                                         class="form-check-input position-absolute"
                                     />
                                     <label class="o_delivery_carrier_label" for="boxo_disposable">
-                                        <i class="fa fa-trash-o me-1"/>
                                         <span id="boxo_disposable_label">Disposable</span>
                                     </label>
                                 </div>

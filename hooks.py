@@ -17,9 +17,8 @@ def post_init_hook(env):
     # Get email template
     email_template = env.ref('boxo_return.email_template_boxo_reusable_instructions', raise_if_not_found=False)
 
-    # Default tooltip texts
-    tooltip_text_en = 'We send your order in reusable shipping packaging. Return the packaging at a drop-off point near you and immediately receive your deposit of €3.95 back. Click for more information.'
-    tooltip_text_nl = 'We versturen je bestelling in een herbruikbare verzendverpakking. Lever de verpakking in bij een inleverpunt in je buurt en ontvang direct je statiegeld van €3,95 terug. Klik voor meer informatie.'
+    # Default info URL
+    default_info_url = 'https://boxo.nu/inleverpunten/'
 
     # Get all websites
     websites = env['website'].search([])
@@ -43,16 +42,9 @@ def post_init_hook(env):
         if not website.boxo_instruction_email_template_id and email_template:
             values['boxo_instruction_email_template_id'] = email_template.id
 
-        # Set default tooltip text if empty
-        if not website.boxo_info_tooltip:
-            # Get the website's default language
-            lang_code = website.default_lang_id.code if website.default_lang_id else 'en_US'
-            
-            # Set text based on language
-            if lang_code.startswith('nl'):
-                values['boxo_info_tooltip'] = tooltip_text_nl
-            else:
-                values['boxo_info_tooltip'] = tooltip_text_en
+        # Set default info URL if empty
+        if not website.boxo_info_url:
+            values['boxo_info_url'] = default_info_url
 
         if values:
             website.write(values)

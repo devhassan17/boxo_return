@@ -1,15 +1,1049 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-# * boxo_return
+# 	* boxo_return
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 18.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-27 10:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-03-28 20:02+0000\n"
+"PO-Revision-Date: 2026-03-28 20:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+msgid "(refundable upon return)"
+msgstr ""
+
+#. module: boxo_return
+#: model:mail.template,body_html:boxo_return.email_template_boxo_reusable_instructions
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-family: Arial, sans-serif; font-size: 14px; color: #333;\">\n"
+"    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\" style=\"background-color: #f8f9fa;\">\n"
+"        <tr>\n"
+"            <td align=\"center\" style=\"padding: 40px 20px;\">\n"
+"                <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"600\" style=\"background-color: #ffffff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\">\n"
+"                    <!-- Header -->\n"
+"                    <tr>\n"
+"                        <td align=\"center\" style=\"padding: 30px 40px; background-color: #28a745; border-radius: 8px 8px 0 0;\">\n"
+"                            <h1 style=\"margin: 0; color: #ffffff; font-size: 24px; font-weight: bold;\">\n"
+"                                Reusable Packaging\n"
+"                            </h1>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Greeting -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 30px 40px 20px 40px;\">\n"
+"                            <p style=\"margin: 0 0 15px 0; font-size: 16px;\">\n"
+"                                Dear ${object.partner_id.name.split()[0] if object.partner_id.name else 'Customer'},\n"
+"                            </p>\n"
+"                            <p style=\"margin: 0 0 15px 0; line-height: 1.6;\">\n"
+"                                Thank you for choosing reusable packaging for your order <strong>${object.name}</strong>!\n"
+"                                Your environmentally conscious choice helps reduce waste and supports sustainable commerce.\n"
+"                            </p>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Order Info -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 0 40px 20px 40px;\">\n"
+"                            <table border=\"0\" cellpadding=\"10\" cellspacing=\"0\" width=\"100%\" style=\"background-color: #f8f9fa; border-radius: 6px;\">\n"
+"                                <tr>\n"
+"                                    <td>\n"
+"                                        <strong>Order Number:</strong> ${object.name}<br/>\n"
+"                                        <strong>Order Date:</strong> ${format_date(object.date_order, lang_code=object.partner_id.lang)}<br/>\n"
+"                                        % set boxo_line = object.order_line.filtered(lambda l: l.is_boxo)\n"
+"                                        % if boxo_line:\n"
+"                                        <strong>Deposit Amount:</strong> €${'%.2f' % boxo_line[0].price_subtotal}\n"
+"                                        % endif\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Instructions -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 0 40px 20px 40px;\">\n"
+"                            <h2 style=\"margin: 0 0 15px 0; color: #28a745; font-size: 18px;\">\n"
+"                                How to Return Your Packaging\n"
+"                            </h2>\n"
+"                            <ol style=\"margin: 0; padding-left: 20px; line-height: 1.8;\">\n"
+"                                <li>After unpacking your order, keep the packaging clean and intact.</li>\n"
+"                                <li>Fold the packaging according to the instructions on the box.</li>\n"
+"                                <li>Drop off the packaging at any return point near you.</li>\n"
+"                                <li>Your deposit will be automatically refunded within 5-7 business days.</li>\n"
+"                            </ol>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Find Return Points -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 0 40px 30px 40px;\">\n"
+"                            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n"
+"                                <tr>\n"
+"                                    <td align=\"center\" style=\"padding: 20px 0;\">\n"
+"                                        <a href=\"https://www.boxo.nu/return-points\" target=\"_blank\" style=\"display: inline-block; padding: 12px 30px; background-color: #28a745; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold;\">\n"
+"                                            Find Return Points Near You\n"
+"                                        </a>\n"
+"                                    </td>\n"
+"                                </tr>\n"
+"                            </table>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Important Notes -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 0 40px 30px 40px;\">\n"
+"                            <div style=\"background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; border-radius: 4px;\">\n"
+"                                <strong style=\"color: #856404;\">Important:</strong>\n"
+"                                <ul style=\"margin: 10px 0 0 0; padding-left: 20px; color: #856404;\">\n"
+"                                    <li>Return the packaging within 30 days to receive your full deposit back.</li>\n"
+"                                    <li>Packaging must be clean and undamaged.</li>\n"
+"                                    <li>Keep the QR code on the packaging visible and intact.</li>\n"
+"                                </ul>\n"
+"                            </div>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"\n"
+"                    <!-- Footer -->\n"
+"                    <tr>\n"
+"                        <td style=\"padding: 20px 40px 30px 40px; border-top: 1px solid #dee2e6;\">\n"
+"                            <p style=\"margin: 0 0 10px 0; line-height: 1.6;\">\n"
+"                                Questions about returning your packaging?<br/>\n"
+"                                Contact us at <a href=\"mailto:${object.company_id.email%20or%20'support@example.com'}\" style=\"color: #28a745;\">${object.company_id.email or 'support@example.com'}</a>\n"
+"                            </p>\n"
+"                            <p style=\"margin: 0; color: #6c757d; font-size: 12px;\">\n"
+"                                Thank you for helping us create a more sustainable future!\n"
+"                            </p>\n"
+"                        </td>\n"
+"                    </tr>\n"
+"                </table>\n"
+"            </td>\n"
+"        </tr>\n"
+"    </table>\n"
+"</div>\n"
+"            "
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid ""
+"<i class=\"fa fa-exclamation-triangle me-2\"/>\n"
+"                    <span id=\"boxo_error_message\">Reusable packaging is not available for this order.</span>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid ""
+"<i class=\"fa fa-spinner fa-spin me-2\"/>\n"
+"                    Checking availability..."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid ""
+"<i class=\"fa fa-warning text-warning\"/> Test mode is enabled. API postcode"
+" validation is bypassed."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.report_delivery_document_boxo
+msgid ""
+"<small>\n"
+"                            <strong>Instructions:</strong> This shipment uses reusable packaging. \n"
+"                            The customer will receive return instructions via email.\n"
+"                            Ensure all packaging materials are included in the shipment.\n"
+"                        </small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid ""
+"<span class=\"o_wsale_delivery_price_badge float-end fw-bold\" id=\"boxo_deposit_amount\" name=\"price\">\n"
+"                                            Deposit\n"
+"                                        </span>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid ""
+"<span class=\"o_wsale_delivery_price_badge float-end fw-bold\" id=\"boxo_disposable_amount\" name=\"price\" style=\"display: none;\">\n"
+"                                            Loading...\n"
+"                                        </span>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_lines
+msgid ""
+"<span id=\"boxo_deposit_cart_display\" class=\"fw-bold\">€0.00</span>\n"
+"                        <small class=\"text-muted\">(excl. VAT)</small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_lines
+msgid ""
+"<span id=\"boxo_disposable_cart_display\" class=\"fw-bold\">€0.00</span>\n"
+"                        <small class=\"text-muted\">(incl. VAT)</small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid "<span id=\"boxo_disposable_label\">Disposable</span>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid "<span id=\"boxo_reusable_label\">Reusable</span>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_summary
+msgid "<strong><span id=\"boxo_deposit_display\">€0.00</span></strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_summary
+msgid "<strong><span id=\"boxo_disposable_display\">€0.00</span></strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+msgid "<strong>Deposit:</strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_summary
+msgid ""
+"<strong>Deposit</strong>\n"
+"                    <small class=\"text-muted d-block\">Reusable packaging (excl. VAT)</small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_lines
+msgid "<strong>Disposable Packaging Surcharge</strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+msgid "<strong>Packaging fee:</strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid "<strong>Reusable Disabled</strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_lines
+msgid ""
+"<strong>Reusable Packaging Deposit</strong>\n"
+"                        <small class=\"text-muted d-block\">Refundable upon return</small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid "<strong>Reusable Packeging Enabled</strong>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_cart_summary
+msgid ""
+"<strong>Surcharge</strong>\n"
+"                    <small class=\"text-muted d-block\">Disposable packaging</small>"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "API Key"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "API URL"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "API authentication failed"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "API connection failed"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "API error: %s"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_api_key
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_api_key
+msgid "API key for authenticating with BOXO API (sent as X-Api-Key header)"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "API request timeout"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_disposable_surcharge_enabled
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_disposable_surcharge_enabled
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Add a surcharge for disposable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__website__boxo_product_allow_mode__exclude
+msgid "All except selected products"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:boxo_return.selection__website__boxo_product_allow_mode__all
+msgid "All products allowed"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "All products are in allowed list"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_delivery_carrier__boxo_enabled
+msgid ""
+"Allow customers to choose reusable packaging with this delivery method. "
+"Disable this for carriers that do not support reusable packaging (e.g., "
+"pickup in store)."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_country_ids
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_country_ids
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Allowed Countries"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "BOXO API"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_api_key
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_api_key
+msgid "BOXO API Key"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_api_url
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_api_url
+msgid "BOXO API URL"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_api_url
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_api_url
+msgid "BOXO API base URL"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/stock_picking.py:0
+msgid "BOXO Disposable"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_sale_order__boxo_instruction_email_sent
+msgid "BOXO Instruction Email Sent"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_stock_picking__boxo_packaging_display
+msgid "BOXO Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_sale_order__boxo_packaging_type
+#: model:ir.model.fields,field_description:boxo_return.field_stock_picking__boxo_packaging_type
+msgid "BOXO Packaging Type"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "BOXO Return"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "BOXO Return available"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "BOXO Return countries not configured"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "BOXO Return is not available in %s"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "BOXO Return not enabled"
+msgstr ""
+
+#. module: boxo_return
+#: model:mail.template,name:boxo_return.email_template_boxo_reusable_instructions
+msgid "BOXO Return: Reusable Packaging Instructions"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.actions.server,name:boxo_return.ir_cron_send_boxo_instruction_emails_ir_actions_server
+msgid "BOXO Return: Send Instruction Emails"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/stock_picking.py:0
+msgid "BOXO Reusable"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid "Choose a packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Configure BOXO API credentials and endpoint"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Configure deposit amount for reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Configure email sent to customers with reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Configure the URL behind the tooltip info link"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_product_allow_mode
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_product_allow_mode
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Control which products can be shipped in reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Countries where BOXO Return is available"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_country_ids
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_country_ids
+msgid ""
+"Countries where BOXO Return is available. Leave empty to allow all "
+"countries."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid ""
+"Customers can choose reusable BOXO packaging when using this delivery "
+"method."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Default Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_default_packaging
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_default_packaging
+msgid "Default Packaging Type"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_default_packaging
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_default_packaging
+msgid "Default packaging type pre-selected at checkout"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Deposit Amount (no VAT)"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_deposit_product_id
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_deposit_product_id
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Deposit Product"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_deposit_amount
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_deposit_amount
+msgid "Deposit amount for reusable packaging (no VAT)"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:product.template,description:boxo_return.product_product_boxo_deposit_product_template
+msgid "Deposit for BOXO reusable packaging. Refundable upon return."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_stock_picking__boxo_packaging_display
+msgid "Display value for BOXO packaging type"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__website__boxo_default_packaging__disposable
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_sales_order_filter_boxo
+msgid "Disposable"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__sale_order__boxo_packaging_type__disposable
+#: model:ir.model.fields.selection,name:boxo_return.selection__stock_picking__boxo_packaging_type__disposable
+#: model_terms:ir.ui.view,arch_db:boxo_return.report_delivery_document_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_search_boxo
+msgid "Disposable Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:product.template,name:boxo_return.product_product_boxo_disposable_product_template
+msgid "Disposable Packaging Surcharge"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Disposable Surcharge"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_disposable_surcharge_amount
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_disposable_surcharge_amount
+msgid "Disposable Surcharge Amount"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_disposable_product_id
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_disposable_product_id
+msgid "Disposable Surcharge Product"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_sale_order__boxo_instruction_email_scheduled
+msgid "Email Scheduled For"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_instruction_email_template_id
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_instruction_email_template_id
+msgid "Email template sent to customers who choose reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_enabled
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_enabled
+msgid "Enable BOXO Return"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_enabled
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_enabled
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Enable BOXO Return packaging options on this website"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_disposable_surcharge_enabled
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_disposable_surcharge_enabled
+msgid "Enable Disposable Surcharge"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_delivery_carrier__boxo_enabled
+msgid "Enable Reusable Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_test_mode
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_test_mode
+msgid ""
+"Enable test mode to skip API postcode validation. BOXO will be available for"
+" all postcodes. Use this for testing purposes only."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_excluded_product_ids
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_excluded_product_ids
+msgid "Excluded Products"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "In-store pickup - no packaging needed"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_included_product_ids
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_included_product_ids
+msgid "Included Products"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Info Tooltip"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_info_url
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_info_url
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Info URL"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid "Information"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Instruction Email"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_instruction_email_template_id
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_instruction_email_template_id
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Instruction Email Template"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_delivery_carrier__boxo_note
+msgid "Instructions"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Invalid API response"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Invalid postal code format"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_sale_order_line__is_boxo
+msgid "Is a BOXO Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Leave empty to allow all countries"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_max_products
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_max_products
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Max Products for Reusable Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_max_products
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_max_products
+msgid "Maximum total quantity of items allowed in reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "No country specified"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "No excluded products in order"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "No physical products in order"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "No postal code specified"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "No shipping address"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_instruction_email_days
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_instruction_email_days
+msgid "Number of days after order confirmation to send instruction email"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__website__boxo_product_allow_mode__include
+msgid "Only selected products"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid ""
+"Optional instructions for warehouse staff when using BOXO packaging with "
+"this carrier..."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_delivery_carrier__boxo_note
+msgid ""
+"Optional instructions or notes for warehouse staff when using Reusable "
+"packaging with this carrier"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Order contains %d items, maximum is %d"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Order contains excluded products: %s"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Order contains products not allowed for reusable packaging: %s"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_tree_boxo
+msgid "Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_form_boxo
+msgid "Packaging Information"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_search_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_sales_order_filter_boxo
+msgid "Packaging Type"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Pre-selected packaging option in checkout"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Product Eligibility"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_product_allow_mode
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_product_allow_mode
+msgid "Product Eligibility Mode"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_deposit_product_id
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_deposit_product_id
+msgid "Product used for deposit line items"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_disposable_product_id
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_disposable_product_id
+msgid "Product used for disposable surcharge line items"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_included_product_ids
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_included_product_ids
+msgid "Products that can be shipped in reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_excluded_product_ids
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_excluded_product_ids
+msgid "Products that cannot be shipped in reusable packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__website__boxo_default_packaging__reusable
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_sales_order_filter_boxo
+msgid "Reusable"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Reusable Deposit"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields.selection,name:boxo_return.selection__sale_order__boxo_packaging_type__reusable
+#: model:ir.model.fields.selection,name:boxo_return.selection__stock_picking__boxo_packaging_type__reusable
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_search_boxo
+msgid "Reusable Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.report_delivery_document_boxo
+msgid "Reusable Packaging - Customer Must Return"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_deposit_amount
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_deposit_amount
+#: model:product.template,name:boxo_return.product_product_boxo_deposit_product_template
+msgid "Reusable Packaging Deposit"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid "Reusable Packaging Settings"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Reusable packaging is not available for %s"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_delivery_carrier_form_boxo
+msgid ""
+"Reusable packaging is not available for this delivery method.\n"
+"                                    This is useful for pickup in store or carriers that don't support reusable packaging."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_instruction_email_days
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_instruction_email_days
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Send Email After (Days)"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Service available"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Service not available"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Service not available in this postal code"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_delivery_carrier
+msgid "Shipping Methods"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Skip API postcode validation for testing"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_form_boxo
+msgid "Status"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Surcharge Amount (with VAT)"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Surcharge Product"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_disposable_surcharge_amount
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_disposable_surcharge_amount
+msgid "Surcharge amount for disposable packaging (with VAT)"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:product.template,description:boxo_return.product_product_boxo_disposable_product_template
+msgid "Surcharge for disposable packaging."
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_sale_order_line__is_boxo
+msgid "Technical field to identify BOXO deposit/surcharge lines"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,field_description:boxo_return.field_res_config_settings__boxo_test_mode
+#: model:ir.model.fields,field_description:boxo_return.field_website__boxo_test_mode
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "Test Mode"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_sale_order__boxo_packaging_type
+msgid "Type of packaging chosen by customer"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_stock_picking__boxo_packaging_type
+msgid "Type of packaging for this shipment (from sale order)"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_res_config_settings__boxo_info_url
+#: model:ir.model.fields,help:boxo_return.field_website__boxo_info_url
+msgid ""
+"URL for the tooltip info link (shown behind \"Click for more information\")"
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid "Unknown allow mode"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model,name:boxo_return.model_website
+msgid "Website"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_sale_order__boxo_instruction_email_scheduled
+msgid "When the instruction email is scheduled to be sent"
+msgstr ""
+
+#. module: boxo_return
+#: model:ir.model.fields,help:boxo_return.field_sale_order__boxo_instruction_email_sent
+msgid "Whether instruction email has been sent"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_picking_search_boxo
+#: model_terms:ir.ui.view,arch_db:boxo_return.view_sales_order_filter_boxo
+msgid "With Packaging"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.boxo_packaging_selection
+msgid ""
+"Yes, there is a drop-off point near you! Return the packaging at a drop-off "
+"point and immediately receive your deposit (€3.95) back. Click for more "
+"information."
+msgstr ""
+
+#. module: boxo_return
+#. odoo-python
+#: code:addons/boxo_return/models/sale_order.py:0
+msgid ""
+"You cannot update the BOXO packaging on an order where it was already invoiced!\n"
+"\n"
+"The following BOXO lines have already been processed:\n"
+"\n"
+msgstr ""
+
+#. module: boxo_return
+#: model:mail.template,subject:boxo_return.email_template_boxo_reusable_instructions
+msgid "Your Reusable Packaging - Return Instructions"
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+msgid "Your order will be shipped in disposable packaging."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.sale_order_portal_content_boxo
+msgid "Your order will be shipped in reusable packaging."
+msgstr ""
+
+#. module: boxo_return
+#: model_terms:ir.ui.view,arch_db:boxo_return.res_config_settings_view_form
+msgid "https://boxo.nu/inleverpunten/"
+msgstr ""
